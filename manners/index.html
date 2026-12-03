@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
 <script>(function () { var f = /[?&]font=(\w+)/.exec(location.search); if (f) document.documentElement.className = 'f-' + f[1]; })();</script>
 <link rel="stylesheet" href="method/method.css?v=cc99562f">
-<link rel="stylesheet" href="style.css?v=efdad6fc">
+<link rel="stylesheet" href="style.css?v=3c4df099">
 </head>
 <body>
 
@@ -27,8 +27,8 @@
   <h1>More Than One Way to Crack an <span class="nw">Egg:<img class="logo" src="img/icon.svg" alt="" width="64" height="64"></span><br> Manner-Conditioned Egocentric Video Generation of Everyday Actions</h1>
   <p class="authors"><span><a href="https://prajwalgatti.github.io/">Prajwal Gatti</a><sup>1</sup></span> <span><a href="https://sjenni.github.io/">Simon Jenni</a><sup>2</sup></span> <span><a href="https://fabiancaba.com/">Fabian Caba Heilbron</a><sup>2</sup></span> <span><a href="https://dimadamen.github.io/">Dima Damen</a><sup>1</sup></span></p>
   <p class="affil"><sup>1</sup>University of Bristol &nbsp; <sup>2</sup>Adobe Research</p>
-  <!-- TODO links: put the arXiv URL in href once the paper is up (app.js keeps href="#" from jumping to the top), and link code and data once they exist -->
-  <p class="links"><a href="#" class="nolink">arXiv</a><span>Code and data coming soon</span></p>
+  <!-- TODO links: put the arXiv URL in href once the paper is up (app.js keeps href="#" from jumping to the top) -->
+  <p class="links"><a href="#" class="nolink">arXiv</a><a href="#video">Video</a><span class="code"><a href="https://github.com/prajwalgatti/manners">Code and data</a> coming soon <span class="nw">(end Jan 2027)</span></span></p>
 </header>
 
 <section id="opener" class="band-w">
@@ -45,7 +45,7 @@
 
 <section id="discovered" class="band-w num">
   <h2>Discovering manners</h2>
-  <p class="lede">To study this task, we need many manners of each action, each shown by real clips. We discover 610 manners across 50 everyday actions in <a href="https://arxiv.org/abs/2502.04144">HD-EPIC</a>, unscripted egocentric video of people in their own kitchens. A multimodal language model contrasts clips of the same action and proposes each difference as a short manner statement. A statement is kept only if the model verifies it in at least five clips. Each pair below shows one action performed in two manners, and the aspect of the action that differs.</p>
+  <p class="lede">We discover 610 diverse manners across 50 everyday actions in <a href="https://arxiv.org/abs/2502.04144">HD-EPIC</a>, unscripted egocentric video of people in their own kitchens, using a multimodal language model with a verifier. Each pair below shows one action performed in two manners.</p>
   <div class="wide" data-view="discovered"></div>
   <h3 class="sub-h">The same person performs it differently too</h3>
   <p class="lede">One person, one kitchen, the same action performed two ways at different times.</p>
@@ -114,6 +114,11 @@
   <div class="wide" data-view="transfer"></div>
 </section>
 
+<section id="video" class="band-w">
+  <h2>Video</h2>
+  <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/WDEiCT-W0bE?rel=0" title="More Than One Way to Crack an Egg, showcase video" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+</section>
+
 <section id="cite" class="band-w">
   <h2>BibTeX</h2>
 <pre><code>@article{gatti2026manners,
@@ -124,7 +129,7 @@
   year    = {2026}
 }</code></pre>
   <h3>Acknowledgements</h3>
-  <p class="small">This work was supported by EPSRC Programme Grant Visual AI (EP/T028572/1) and a charitable donation from Adobe to the University of Bristol. The authors acknowledge the use of resources provided by the Isambard-AI National AI Research Resource (AIRR). Isambard-AI is operated by the University of Bristol and is funded by the UK Government’s Department for Business, Innovation, Science and Trade (DBIST) via UK Research and Innovation; and the Science and Technology Facilities Council [ST/AIRR/I-A-I/1023]. We acknowledge the usage of GPU Node hours granted as part of the AIRR Innovator project “5D Hand-Object Interaction Modelling from In-the-wild Videos” (Mar 2026 to Sep 2026), the AIRR Gateway project “Unified Multimodal and Multi-Task Learning for Egocentric Scene Understanding” (Sep 2026 to Dec 2026) and UoB Allocation (2025-09-11) “Real Ego World Models”. Real clips on this page are from the HD-EPIC dataset.</p>
+  <p class="small">This work was supported by EPSRC Programme Grant Visual AI (EP/T028572/1) and a charitable donation from Adobe to the University of Bristol. The authors acknowledge the use of resources provided by the Isambard-AI National AI Research Resource (AIRR). Isambard-AI is operated by the University of Bristol and is funded by the UK Government’s Department for Business, Innovation, Science and Trade (DBIST) via UK Research and Innovation; and the Science and Technology Facilities Council [ST/AIRR/I-A-I/1023]. We acknowledge the usage of GPU Node hours granted as part of the AIRR Innovator project “5D Hand-Object Interaction Modelling from In-the-wild Videos” (Mar 2026 to Sep 2026), the AIRR Gateway project “Unified Multimodal and Multi-Task Learning for Egocentric Scene Understanding” (Sep 2026 to Dec 2026) and UoB Allocation (2025-09-11) “Real Ego World Models”. Real clips on this page are from the <a href="https://hd-epic.github.io/">HD-EPIC</a> dataset.</p>
 </section>
 
 <div class="ctl" role="group" aria-label="Playback of every clip">
@@ -134,8 +139,8 @@
 
 <script src="data.js?v=b3587281"></script>
 <script src="clips.js?v=458135d8"></script>
-<script src="opener.js?v=c7ea3f1e"></script>
+<script src="opener.js?v=e1daac18"></script>
 <script src="method/method.js?v=06efa65c"></script>
-<script src="app.js?v=71af3fb0"></script>
+<script src="app.js?v=ca1a1bf0"></script>
 </body>
 </html>

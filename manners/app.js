@@ -202,4 +202,12 @@
       C.pauseAll(p);
     });
   })();
+
+  // the corner control only drives the page's clips: hide it while the YouTube video is on screen, where it would
+  // sit over the player's own controls
+  (function () {
+    const v = document.getElementById('video'), ctl = document.querySelector('.ctl');
+    if (!v || !ctl || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(es => ctl.classList.toggle('away', es[0].isIntersecting), {rootMargin: '0px 0px -20% 0px'}).observe(v.querySelector('.yt'));
+  })();
 })();

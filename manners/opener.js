@@ -210,7 +210,7 @@ window.Opener = (function () {
       return {lane, label, frame, v, img, refs};
     });
     const touch = window.matchMedia('(hover: none)').matches;
-    const under = el('p', 'under', 'All three videos are generated from the same opening frames. The manner is specified only by the five real clips under each video, and the label above it is for the reader. ' +
+    const under = el('p', 'under', 'All three videos are generated from the same opening frames. Each manner is specified only by the five real clips below, and the label is for the reader. ' +
                                    (touch ? 'Tap a clip to play it.' : 'Point at a clip to play it.'));
     const bar = el('div', 'actions');
     bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Action');
