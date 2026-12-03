@@ -105,7 +105,7 @@
 <g class="mf-dot mf-dot1"><line x1="710.8" y1="366.0" x2="710.8" y2="381.0" stroke="#1f1f1f" stroke-width="2.4"/><circle cx="710.8" cy="381.0" r="5.5" fill="#1f1f1f"/></g>
 <g class="mf-dot mf-dot2"><line x1="635.2" y1="321.0" x2="635.2" y2="336.0" stroke="#1f1f1f" stroke-width="2.4"/><circle cx="635.2" cy="336.0" r="5.5" fill="#1f1f1f"/></g>
 </g>
-<g class="mf-inf">
+<g class="mf-inf"><text class="mf-t mf-wl" x="682" y="442" font-size="18" fill="#6b6b6b" text-anchor="middle" font-weight="500">noise level</text>
 <rect x="70.4" y="308.4" width="227.2" height="132.4" rx="8.5" fill="#fff"/><g transform="translate(72.0,310.0) scale(1.0)" clip-path="url(#mf-clip)"><use href="#mf-i-in"/></g><g><rect x="78.0" y="316.0" width="164.5" height="36.0" rx="18.0" fill="#fff" fill-opacity="0.9"/><text class="mf-t " x="160.25" y="341.35" font-size="21.0" fill="#1f1f1f" text-anchor="middle" font-weight="400">opening scene</text></g>
 <g>
 <rect x="328.4" y="298.4" width="227.2" height="132.4" rx="8.5" fill="#fff"/><g transform="translate(330.0,300.0) scale(1.0)" clip-path="url(#mf-clip)"><use href="#mf-i-eps"/></g>
@@ -132,4 +132,4 @@
 <text class="mf-t mf-slt" x="682.0" y="315.0" font-size="23" fill="#1f1f1f" text-anchor="middle" font-weight="400">manner off</text>
 <g class="mf-head"><line x1="592.0" y1="331.0" x2="592.0" y2="388.0" stroke="#1f1f1f" stroke-width="3"/><circle cx="592.0" cy="388.0" r="6.5" fill="#1f1f1f"/></g>
 </g>
-</svg>
+<text class="mf-t mf-wl" x="1074" y="421" font-size="18" fill="#6b6b6b" text-anchor="start" font-weight="500">action prompt</text><text class="mf-t mf-wl" x="1011.5" y="299" font-size="18" fill="#6b6b6b" text-anchor="middle" font-weight="500">manner tokens</text></svg>

@@ -61,7 +61,7 @@
       '<button type="button" class="mf-play" aria-label="Pause the animation">Pause</button>' +
       '</div>' + (opts.caption || variant === 'g' ? '<p class="mf-cap" aria-live="off"></p>' : '')) +
       '<div class="mf-stage"></div>' +
-      '<img class="mf-fallback" alt="" loading="lazy">';
+      '<img class="mf-fallback" alt="" loading="lazy">' + (variant === 'g' ? '<div class="mf-stack"></div>' : '');
     var stage = root.querySelector('.mf-stage');
     var img = root.querySelector('.mf-fallback');
     img.src = opts.fallback || BASE + '../img/method.webp';
@@ -74,9 +74,23 @@
       .then(function (txt) {
         /* ids are made unique from the second instance on, so several can share a page */
         if (n > 1) txt = txt.replace(/mf-(i-|clip|title|desc)/g, 'mf' + n + '-$1');
-        stage.innerHTML = txt; start();
+        stage.innerHTML = txt; stacked2(); start();
       })
       .catch(function () { root.classList.add('mf-narrow'); });
+
+    /* variant g on a narrow screen: training (a) above inference (b), each half of the paper figure under the sentence
+       its tab shows (data-cap-tr / data-cap-inf on the svg). Without the svg the plain fallback image stays. */
+    function stacked2() {
+      var box = root.querySelector('.mf-stack'), sd = stage.querySelector('svg');
+      if (!box || !sd || !sd.dataset.capTr) return;
+      [['Training', sd.dataset.capTr, 'method_a.webp'], ['Inference', sd.dataset.capInf, 'method_b.webp']].forEach(function (x) {
+        var p = document.createElement('p'), b = document.createElement('b'), im = document.createElement('img');
+        b.textContent = x[0]; p.append(b, x[1]);
+        im.src = BASE + '../img/' + x[2]; im.alt = x[0] + '. ' + x[1]; im.loading = 'lazy';
+        box.append(p, im);
+      });
+      root.classList.add('mf-has-stack');
+    }
 
     var t = 0, playing = false, wanted, visible = false, narrow = false, raf = 0, last = 0, render;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

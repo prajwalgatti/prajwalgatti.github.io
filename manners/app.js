@@ -11,7 +11,7 @@
     g.style.setProperty('--n', n);
     if (heads) {
       const h = el('div', 'rowhead');
-      heads.forEach(t => h.appendChild(el('span', '', t)));
+      heads.forEach(t => h.appendChild(el('span', t === 'Ours' ? 'is-ours' : '', t)));
       g.appendChild(h);
     }
     list.forEach(r => {
@@ -21,6 +21,7 @@
       b.appendChild(cl);
       g.appendChild(b);
     });
+    g.querySelectorAll('figcaption').forEach(f => { if (f.textContent === 'Ours') f.classList.add('is-ours'); });   // its phone label
     C.group(g);
     return g;
   }
@@ -95,7 +96,7 @@
 
   // ---- pairs of real clips: an action, two manners side by side, and beside the title the aspect that differs,
   //      with the icon the paper's figure uses for it (img/types)
-  const ASPECT = {tool: 'the tool', hands: 'the hands', grasp: 'the grasp', contact: 'the contact', placement: 'the placement',
+  const ASPECT = {tool: 'the tool', hands: 'the hands used', grasp: 'the grasp', contact: 'the contact point', placement: 'the object placement',
                   motion: 'the motion', timing: 'the timing'};
   function pairs(host, list, shown) {
     const wall = el('div', 'wall');
@@ -131,7 +132,7 @@
   (function () {
     const P = D.problem, g = el('div', 'pgrid');
     const rowsP = [['In real footage, people pour oil in different manners', 'ref', P.manners.map(m => [m.real, m.color, m.caption])],
-                   ['Prompted with the action alone, a video generator defaults to one manner', 'gen', P.default.map(c => [c, 'plain'])],
+                   ['Prompted with the action alone, a video generator performs one default manner in all three samples', 'gen', P.default.map(c => [c, 'plain'])],
                    ['Given five real clips of a manner, our method follows it in the same scene', 'gen', P.manners.map(m => [m.ours, m.color, m.text])]];
     rowsP.forEach(([name, tag, cells], r) => {
       if (r === 1) g.appendChild(el('hr', 'pdiv'));

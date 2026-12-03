@@ -18,8 +18,8 @@
 <!-- TODO font: self-host the Instrument Sans woff2 in fonts/ and drop this link (and the ?font=helvetica switch below) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
 <script>(function () { var f = /[?&]font=(\w+)/.exec(location.search); if (f) document.documentElement.className = 'f-' + f[1]; })();</script>
-<link rel="stylesheet" href="method/method.css?v=449fb3cd">
-<link rel="stylesheet" href="style.css?v=20d969e8">
+<link rel="stylesheet" href="method/method.css?v=cc99562f">
+<link rel="stylesheet" href="style.css?v=efdad6fc">
 </head>
 <body>
 
@@ -32,19 +32,20 @@
 </header>
 
 <section id="opener" class="band-w">
-  <p class="idea">An action can be performed in more than one way. We call each way a <span class="def"><button type="button" class="term" aria-expanded="false" aria-describedby="def-manner">manner</button><span class="bubble" role="tooltip" id="def-manner">We define manner as a valid execution choice that changes how an action is performed but not its outcome.</span></span>.</p>
+  <p class="idea idea-def"><span class="ln">An action can be performed in more than one way.</span> <span class="ln">We call each way a <span class="def"><button type="button" class="term" aria-expanded="false" aria-describedby="def-manner">manner</button><span class="bubble" role="tooltip" id="def-manner">We define manner as a valid execution choice that changes how an action is performed but not its outcome.</span></span>.</span></p>
+  <p class="idea idea-how">Given a few real clips of a manner, our method generates the action performed that way in a new scene.</p>
   <div class="opener" data-view="opener"></div>
 </section>
 
 <section id="problem" class="band-g num">
   <h2>Manner-conditioned video generation</h2>
-  <p class="lede">Given a scene and a few real clips of a manner, we generate the action performed in that manner.</p>
+  <p class="lede">Given the opening frames of a scene and a few real clips of a manner, we generate the action performed in that manner. We use clips because a manner is often hard to describe but easy to demonstrate.</p>
   <div class="wide" data-view="problem"></div>
 </section>
 
 <section id="discovered" class="band-w num">
   <h2>Discovering manners</h2>
-  <p class="lede">To study this task, we need many manners of each action, each shown by real clips. We discover them in <a href="https://arxiv.org/abs/2502.04144">HD-EPIC</a>, unscripted egocentric video of people performing everyday actions in their own kitchens. A multimodal language model contrasts clips of the same action and verifies each difference it proposes. Each pair below shows one action performed in two manners, and the aspect of the action that differs.</p>
+  <p class="lede">To study this task, we need many manners of each action, each shown by real clips. We discover 610 manners across 50 everyday actions in <a href="https://arxiv.org/abs/2502.04144">HD-EPIC</a>, unscripted egocentric video of people in their own kitchens. A multimodal language model contrasts clips of the same action and proposes each difference as a short manner statement. A statement is kept only if the model verifies it in at least five clips. Each pair below shows one action performed in two manners, and the aspect of the action that differs.</p>
   <div class="wide" data-view="discovered"></div>
   <h3 class="sub-h">The same person performs it differently too</h3>
   <p class="lede">One person, one kitchen, the same action performed two ways at different times.</p>
@@ -53,14 +54,15 @@
 
 <section id="method" class="band-g num">
   <h2>Our proposed method</h2>
-  <p class="lede">The generator stays frozen. A manner becomes a few new token embeddings added to the action prompt. They are learnt from five real clips and read only in the first sampling steps, where the manner is decided.</p>
+  <p class="lede">We call our method manner inversion. The video generator stays frozen, and a manner is learnt as a few token embeddings appended to the action prompt. The tokens are shared across the five reference clips, so they capture what the clips have in common, which is the manner. The manner is set in the earliest denoising steps, so the tokens are learnt mostly at high noise levels and used only there at inference.</p>
   <div class="wide figwrap" data-view="method"><picture><source srcset="img/method.webp" type="image/webp"><img class="figure" src="img/method.png" width="2598" height="670" loading="lazy" alt="During training, five reference clips of a manner and the action prompt pass through the frozen generator, and only the manner tokens are updated. During inference, the tokens are appended to the action prompt at high noise levels to generate the action in a given scene."></picture></div>
 </section>
 
 <section id="compare" class="band-w num">
   <h2>Results</h2>
-  <p class="lede">Rows are manners and columns are methods. Every video starts from the same opening frames, so a method that follows the manner changes from row to row.</p>
+  <p class="lede">Rows are manners and columns are methods, all starting from the same opening frames. Ours changes with the manner and stays in the scene. The action prompt alone repeats one manner, and the motion transfer baselines miss the manner or drift from the scene.</p>
   <div class="wide" data-view="three"></div>
+  <p class="note grid-note">Baselines are shown at their native aspect ratio.</p>
   <h3 class="sub-h">Benchmark of 30 manners from 10 actions</h3>
   <p class="lede">Each action has three contrasting manners, and every method generates 477 videos from shared opening frames. Manner accuracy is the share of videos that a multimodal language model judge matches to the right manner statement in both directions, and scene consistency is the share whose last frame is still in the kitchen of the opening frames.</p>
   <div class="bw">
@@ -108,7 +110,7 @@
 
 <section id="transfer" class="band-g num">
   <h2>Transfer of learnt manners</h2>
-  <p class="lede">Manner tokens learnt on one action are reused on new actions, with no further training.</p>
+  <p class="lede">Manner tokens learnt on one action also work on related actions, with no further training. In each column the rows start from the same opening frames, so what differs between them is the manner.</p>
   <div class="wide" data-view="transfer"></div>
 </section>
 
@@ -132,8 +134,8 @@
 
 <script src="data.js?v=b3587281"></script>
 <script src="clips.js?v=458135d8"></script>
-<script src="opener.js?v=61f600da"></script>
-<script src="method/method.js?v=ed59d934"></script>
-<script src="app.js?v=0e4b9ba3"></script>
+<script src="opener.js?v=c7ea3f1e"></script>
+<script src="method/method.js?v=06efa65c"></script>
+<script src="app.js?v=71af3fb0"></script>
 </body>
 </html>

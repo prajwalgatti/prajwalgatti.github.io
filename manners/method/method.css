@@ -21,6 +21,12 @@
 .mf-fallback { display: none; width: 100%; height: auto; mix-blend-mode: multiply; }
 .mf-narrow .mf-bar, .mf-narrow .mf-cap, .mf-narrow .mf-stage { display: none; }
 .mf-narrow .mf-fallback { display: block; }
+.mf-stack { display: none; text-align: left; }
+.mf-stack p { font-size: var(--small, 15px); margin: 14px 0 6px; }
+.mf-stack p b { display: block; font-weight: 600; }
+.mf-stack img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.mf-narrow.mf-has-stack .mf-stack { display: block; }
+.mf-narrow.mf-has-stack .mf-fallback { display: none; }
 /* variant e: the videos sit in a layer under the svg and show through holes in its white rims */
 .mf-v-e .mf-stage { position: relative; }
 .mf-v-e .mf-svg { position: relative; z-index: 1; }
