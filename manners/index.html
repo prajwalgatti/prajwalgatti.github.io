@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>More Than One Way to Crack an Egg: Manner-Conditioned Egocentric Video Generation of Everyday Actions</title>
+<meta name="description" content="Manner-conditioned egocentric video generation of everyday actions. A few real clips show how an action is performed, and a video generator performs it that way in a given scene.">
+<link rel="canonical" href="https://prajwalgatti.github.io/manners/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="More Than One Way to Crack an Egg">
+<meta property="og:description" content="Manner-conditioned egocentric video generation of everyday actions.">
+<meta property="og:url" content="https://prajwalgatti.github.io/manners/">
+<meta property="og:image" content="https://prajwalgatti.github.io/manners/img/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<!-- TODO font: self-host the Instrument Sans woff2 in fonts/ and drop this link (and the ?font=helvetica switch below) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap">
+<script>(function () { var f = /[?&]font=(\w+)/.exec(location.search); if (f) document.documentElement.className = 'f-' + f[1]; })();</script>
+<link rel="stylesheet" href="method/method.css?v=449fb3cd">
+<link rel="stylesheet" href="style.css?v=20d969e8">
+</head>
+<body>
+
+<header class="top">
+  <h1>More Than One Way to Crack an <span class="nw">Egg:<img class="logo" src="img/icon.svg" alt="" width="64" height="64"></span><br> Manner-Conditioned Egocentric Video Generation of Everyday Actions</h1>
+  <p class="authors"><span><a href="https://prajwalgatti.github.io/">Prajwal Gatti</a><sup>1</sup></span> <span><a href="https://sjenni.github.io/">Simon Jenni</a><sup>2</sup></span> <span><a href="https://fabiancaba.com/">Fabian Caba Heilbron</a><sup>2</sup></span> <span><a href="https://dimadamen.github.io/">Dima Damen</a><sup>1</sup></span></p>
+  <p class="affil"><sup>1</sup>University of Bristol &nbsp; <sup>2</sup>Adobe Research</p>
+  <!-- TODO links: put the arXiv URL in href once the paper is up (app.js keeps href="#" from jumping to the top), and link code and data once they exist -->
+  <p class="links"><a href="#" class="nolink">arXiv</a><span>Code and data coming soon</span></p>
+</header>
+
+<section id="opener" class="band-w">
+  <p class="idea">An everyday action can be performed in more than one way. We call each way a <span class="def"><button type="button" class="term" aria-expanded="false" aria-describedby="def-manner">manner</button><span class="bubble" role="tooltip" id="def-manner">We define manner as a valid execution choice that changes how an action is performed but not its outcome.</span></span>.</p>
+  <div class="opener" data-view="opener"></div>
+</section>
+
+<section id="problem" class="band-g num">
+  <h2>Manner-conditioned video generation</h2>
+  <p class="lede">Given a scene and a few real clips of a manner, we generate the action performed in that manner.</p>
+  <div class="wide" data-view="problem"></div>
+</section>
+
+<section id="discovered" class="band-w num">
+  <h2>Discovering manners</h2>
+  <p class="lede">To study this task, we need many manners of each action, each shown by real clips. We discover them in <a href="https://arxiv.org/abs/2502.04144">HD-EPIC</a>, unscripted egocentric video of people performing everyday actions in their own kitchens. A multimodal language model contrasts clips of the same action and verifies each difference it proposes. Each pair below shows one action performed in two manners, and the aspect of the action that differs.</p>
+  <div class="wide" data-view="discovered"></div>
+  <h3 class="sub-h">The same person performs it differently too</h3>
+  <p class="lede">One person, one kitchen, the same action performed two ways at different times.</p>
+  <div class="wide" data-view="same"></div>
+</section>
+
+<section id="method" class="band-g num">
+  <h2>Our proposed method</h2>
+  <p class="lede">The generator stays frozen. A manner becomes a few new token embeddings added to the action prompt. They are learnt from five real clips and read only in the first sampling steps, where the manner is decided.</p>
+  <div class="wide figwrap" data-view="method"><picture><source srcset="img/method.webp" type="image/webp"><img class="figure" src="img/method.png" width="2598" height="670" loading="lazy" alt="During training, five reference clips of a manner and the action prompt pass through the frozen generator, and only the manner tokens are updated. During inference, the tokens are appended to the action prompt at high noise levels to generate the action in a given scene."></picture></div>
+</section>
+
+<section id="compare" class="band-w num">
+  <h2>Results</h2>
+  <p class="lede">Rows are manners and columns are methods. Every video starts from the same opening frames, so a method that follows the manner changes from row to row.</p>
+  <div class="wide" data-view="three"></div>
+  <h3 class="sub-h">Benchmark of 30 manners from 10 actions</h3>
+  <p class="lede">Each action has three contrasting manners, and every method generates 477 videos from shared opening frames. Manner accuracy is the share of videos that a multimodal language model judge matches to the right manner statement in both directions, and scene consistency is the share whose last frame is still in the kitchen of the opening frames.</p>
+  <div class="bw">
+  <table class="bt bars">
+    <caption class="sr">Manner accuracy, scene consistency and FVD of every method</caption>
+    <colgroup><col class="c-n"><col class="c-m"><col class="c-m"><col class="c-f"></colgroup>
+    <thead>
+      <tr><th scope="col">Method</th><th scope="col">Manner accuracy</th><th scope="col">Scene consistency</th><th scope="col" class="f">FVD ↓</th></tr>
+      <tr class="ax" aria-hidden="true"><td></td><td class="m"><span class="ch">chance 0.11</span></td><td class="m"><span class="ch">chance 0.11</span></td><td></td></tr>
+    </thead>
+    <tbody>
+      <tr class="gr"><th scope="colgroup" colspan="4">Text prompting</th></tr>
+      <tr><th scope="row">Action prompt only</th><td class="m" style="--v:.11"><span class="n">0.11</span><span class="b"><i></i></span></td><td class="m" style="--v:.96"><span class="n">0.96</span><span class="b"><i></i></span></td><td class="f">587.1</td></tr>
+      <tr><th scope="row">MLLM captions of reference clips</th><td class="m" style="--v:.26"><span class="n">0.26</span><span class="b"><i></i></span></td><td class="m" style="--v:.95"><span class="n">0.95</span><span class="b"><i></i></span></td><td class="f">642.4</td></tr>
+      <tr><th scope="row">Discovered manner statement</th><td class="m" style="--v:.38"><span class="n">0.38</span><span class="b"><i></i></span></td><td class="m" style="--v:.95"><span class="n">0.95</span><span class="b"><i></i></span></td><td class="f">606.6</td></tr>
+    </tbody>
+    <tbody>
+      <tr class="gr"><th scope="colgroup" colspan="4">Single-video<br>motion transfer</th></tr>
+      <tr><th scope="row"><a href="https://arxiv.org/abs/2403.20193">MotionInversion</a>†</th><td class="m" style="--v:.19"><span class="n">0.19</span><span class="b"><i></i></span></td><td class="m" style="--v:.09"><span class="n">0.09</span><span class="b"><i></i></span></td><td class="f">2067.9</td></tr>
+      <tr><th scope="row"><a href="https://arxiv.org/abs/2505.03730">FlexiAct</a></th><td class="m" style="--v:.32"><span class="n">0.32</span><span class="b"><i></i></span></td><td class="m" style="--v:.84"><span class="n">0.84</span><span class="b"><i></i></span></td><td class="f">570.2</td></tr>
+      <tr><th scope="row"><a href="https://arxiv.org/abs/2610.27946">EgoACT</a>†</th><td class="m" style="--v:.20"><span class="n">0.20</span><span class="b"><i></i></span></td><td class="m" style="--v:.11"><span class="n">0.11</span><span class="b"><i></i></span></td><td class="f">917.7</td></tr>
+    </tbody>
+    <tbody>
+      <tr class="gr"><th scope="colgroup" colspan="4">Multi-video<br>motion transfer</th></tr>
+      <tr><th scope="row"><a href="https://arxiv.org/abs/2310.10769">LAMP</a></th><td class="m" style="--v:.28"><span class="n">0.28</span><span class="b"><i></i></span></td><td class="m" style="--v:.72"><span class="n">0.72</span><span class="b"><i></i></span></td><td class="f">774.5</td></tr>
+      <tr><th scope="row"><a href="https://arxiv.org/abs/2310.08465">MotionDirector</a>†</th><td class="m" style="--v:.30"><span class="n">0.30</span><span class="b"><i></i></span></td><td class="m" style="--v:.07"><span class="n">0.07</span><span class="b"><i></i></span></td><td class="f">1654.0</td></tr>
+      <tr><th scope="row"><a href="https://arxiv.org/abs/2503.00276">FLASH</a></th><td class="m" style="--v:.44"><span class="n">0.44</span><span class="b"><i></i></span></td><td class="m" style="--v:.52"><span class="n">0.52</span><span class="b"><i></i></span></td><td class="f">667.7</td></tr>
+    </tbody>
+    <tbody>
+      <tr class="gr"><th scope="colgroup" colspan="4">Inversion-based</th></tr>
+      <tr><th scope="row"><a href="https://arxiv.org/abs/2208.01618">Textual Inversion</a></th><td class="m" style="--v:.29"><span class="n">0.29</span><span class="b"><i></i></span></td><td class="m" style="--v:.91"><span class="n">0.91</span><span class="b"><i></i></span></td><td class="f">516.3</td></tr>
+      <tr><th scope="row"><a href="https://arxiv.org/abs/2305.15391">NeTI</a></th><td class="m" style="--v:.28"><span class="n">0.28</span><span class="b"><i></i></span></td><td class="m" style="--v:.89"><span class="n">0.89</span><span class="b"><i></i></span></td><td class="f">551.0</td></tr>
+    </tbody>
+    <tbody class="o">
+      <tr class="ours"><th scope="row">Ours</th><td class="m" style="--v:.56"><span class="n">0.56</span><span class="b"><i></i></span></td><td class="m" style="--v:.93"><span class="n">0.93</span><span class="b"><i></i></span></td><td class="f">550.1</td></tr>
+    </tbody>
+    <tbody class="ref">
+      <tr><th scope="row">Real reference clips</th><td class="m" style="--v:.77"><span class="n">0.77</span><span class="b"><i></i></span></td><td class="m" style="--v:.95"><span class="n">0.95</span><span class="b"><i></i></span></td><td class="f">194.6</td></tr>
+    </tbody>
+  </table>
+  <p class="note">† Not conditioned on the opening frames, so its scene consistency is expected near chance.</p>
+  <p class="note">In a user study, people preferred our videos over those of FLASH in 81% of comparisons.</p>
+  </div>
+</section>
+
+<section id="transfer" class="band-g num">
+  <h2>Transfer of learnt manners</h2>
+  <p class="lede">Manner tokens learnt on one action are reused on new actions, with no further training.</p>
+  <div class="wide" data-view="transfer"></div>
+</section>
+
+<section id="cite" class="band-w">
+  <h2>BibTeX</h2>
+<pre><code>@article{gatti2026manners,
+  title   = {More Than One Way to Crack an Egg: Manner-Conditioned Egocentric
+             Video Generation of Everyday Actions},
+  author  = {Gatti, Prajwal and Jenni, Simon and Caba Heilbron, Fabian and Damen, Dima},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</code></pre>
+  <h3>Acknowledgements</h3>
+  <p class="small">This work was supported by EPSRC Programme Grant Visual AI (EP/T028572/1) and a charitable donation from Adobe to the University of Bristol. The authors acknowledge the use of resources provided by the Isambard-AI National AI Research Resource (AIRR). Isambard-AI is operated by the University of Bristol and is funded by the UK Government’s Department for Business, Innovation, Science and Trade (DBIST) via UK Research and Innovation; and the Science and Technology Facilities Council [ST/AIRR/I-A-I/1023]. We acknowledge the usage of GPU Node hours granted as part of the AIRR Innovator project “5D Hand-Object Interaction Modelling from In-the-wild Videos” (Mar 2026 to Sep 2026), the AIRR Gateway project “Unified Multimodal and Multi-Task Learning for Egocentric Scene Understanding” (Sep 2026 to Dec 2026) and UoB Allocation (2025-09-11) “Real Ego World Models”. Real clips on this page are from the HD-EPIC dataset.</p>
+</section>
+
+<div class="ctl" role="group" aria-label="Playback of every clip">
+  <button type="button" class="pauseall" aria-pressed="false">Pause all</button>
+  <span class="speed"><button type="button" data-rate="0.5">0.5x</button><button type="button" data-rate="1">1x</button></span>
+</div>
+
+<script src="data.js?v=b3587281"></script>
+<script src="clips.js?v=458135d8"></script>
+<script src="opener.js?v=61f600da"></script>
+<script src="method/method.js?v=ed59d934"></script>
+<script src="app.js?v=0e4b9ba3"></script>
+</body>
+</html>
